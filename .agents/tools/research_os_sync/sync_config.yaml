@@ -1,0 +1,281 @@
+# Zotero-BibTeX → Source Markdown Sync Configuration
+# ======================================================
+# This file controls the behavior of the sync tool.
+# Do NOT edit while a sync is in progress.
+
+version: "1.1.0"
+
+# Paths relative to vault root
+paths:
+  sources_root: "01_Sources"
+  bib_default: null
+  skill_dir: ".agents/tools/research_os_sync"
+  zotero_storage_dir: "C:/Users/YourUsername/Zotero/storage"
+
+# File path remapping (e.g. symlink redirects for Zotero storage)
+# Applied when checking file existence and for MinerU upload
+path_mappings:
+  - from: "C:\\Users\\12564\\Documents\\zotero\\storage"
+    to: "D:\\BaiduSyncdisk\\zotero\\storage"
+
+# Source type to folder mapping
+source_type_routes:
+  article: "01_Sources/01_papers_0003"
+  thesis: "01_Sources/02_theses"
+  book: "01_Sources/03_books"
+  conference_paper: "01_Sources/04_conference_papers"
+  newspaper_article: "01_Sources/05_newspaper"
+  online: "01_Sources/06_online"
+  standard: "01_Sources/07_standards"
+  book_chapter: "01_Sources/08_book_chapters"
+
+# Part folder limits (migration NOT automatic — report only)
+part_rules:
+  max_files_per_part: 1000
+  part_prefix: "part_"
+  part_digits: 3
+  auto_migrate: false  # Never auto-migrate
+
+# MinerU settings
+mineru:
+  api_base_url: "https://mineru.net"
+  model_version: "vlm"
+  include_images: false
+  max_file_size_mb: 200
+  max_pages: 200
+  max_batch_size: 50
+  max_filename_length: 128
+  max_data_id_length: 128
+  # Concurrency & resilience
+  max_concurrent: 1  # Serial by default, max 3
+  retry:
+    max_retries: 5
+    base_backoff_seconds: 1.0
+    max_backoff_seconds: 60.0
+    multiplier: 2.0
+  checkpoint:
+    enabled: true
+    dir: ".agents/tools/research_os_sync/state/mineru_checkpoints"
+
+# YAML schema order
+yaml_field_order:
+  - id
+  - citation_key
+  - title
+  - authors
+  - year
+  - date
+  - language
+  - source_type
+  - paper_type
+  - topics
+  - keywords
+  - discipline
+  - methodology
+  - venue
+  - publisher
+  - institution
+  - degree
+  - doi
+  - url
+  - zotero_key
+  - source_file
+  - abstract
+  - importance
+  - reading_status
+  - relevance
+  - bibliography
+
+# Fields that must NEVER be auto-overwritten
+human_maintained_fields:
+  - topics
+  - paper_type
+  - discipline
+  - methodology
+  - importance
+  - relevance
+
+# Fields updatable from BibTeX
+auto_updatable_fields:
+  - title
+  - authors
+  - year
+  - date
+  - language
+  - source_type
+  - keywords
+  - venue
+  - publisher
+  - institution
+  - degree
+  - doi
+  - url
+  - zotero_key
+  - source_file
+  - abstract
+  - bibliography
+
+# Stable metadata hash: ONLY these fields (canonicalized)
+# Excludes: modified, created, reading_status, topics, importance,
+#           relevance, methodology, discipline
+metadata_hash_fields:
+  - title
+  - authors
+  - year
+  - date
+  - doi
+  - url
+  - abstract
+  - keywords
+  - venue
+  - publisher
+  - institution
+  - degree
+  - bibliography
+
+# BibTeX entry type to source_type mapping
+bibtex_type_mapping:
+  article: article
+  "article:newspaper": newspaper_article
+  thesis: thesis
+  phdthesis: thesis
+  mastersthesis: thesis
+  mathesis: thesis
+  book: book
+  inproceedings: conference_paper
+  conference: conference_paper
+  standard: standard
+  online: online
+  incollection: book_chapter
+  inbook: book_chapter
+  proceedings: book
+  techreport: article
+  unpublished: article
+  misc: online
+
+# Degree normalization
+degree_mapping:
+  phdthesis: phd
+  mastersthesis: master
+  mathesis: master
+  phd: phd
+  master: master
+
+# File naming
+naming:
+  format: "{author}{year} - {short_title}"
+  max_length: 120
+  separator: " - "
+  unknown_author: "Unknown"
+  unknown_year: "UnknownYear"
+  short_title_max_words: 10
+
+# Rename freeze strategy
+rename_freeze:
+  # Only rename on MAJOR changes (not cosmetic)
+  title_similarity_threshold: 0.5  # Jaccard similarity; below this = semantic change
+  triggers:
+    - first_author_changed    # First author surname different
+    - year_changed            # Year field value different
+    - title_semantic_change   # Title similarity < threshold
+  # NEVER rename for: capitalization, author formatting, minor title corrections
+  require_explicit_confirm: true
+
+# Safety
+safety:
+  require_git_clean: true
+  default_dry_run: true
+  quarantine_dir: ".agents/tools/research_os_sync/quarantine"
+  max_undo_days: 90
+  manual_lock_field: "sync_lock"
+
+# Ingest queue
+ingest_queue:
+  enabled: true
+  state_file: ".agents/tools/research_os_sync/state/ingest_queue.json"
+  stages:
+    - bib_parsed
+    - pdf_validated
+    - queued_for_mineru
+    - mineru_completed
+    - markdown_created
+    - skipped
+
+# Entry classification
+# Only entries with valid PDF/Word attachments qualify as source_candidates.
+# Citation-only and invalid-attachment entries do NOT create source markdowns.
+entry_classification:
+  source_attachment_extensions:
+    - .pdf
+    - .doc
+    - .docx
+  citation_only_reasons:
+    - missing_file_field       # no file field in BibTeX (default, not an error)
+    - file_path_invalid        # file field present but path broken on disk
+    - unsupported_attachment   # file exists but not PDF/Word
+    - url_only                 # only URL, no local file
+  new_unmatched_bib_composition:
+    - new_source_candidates_with_valid_attachment  # eligible for MinerU
+    - new_citation_only_entries                    # default, not an error
+    - new_invalid_attachment_entries               # diagnostic only
+  never_create_source_for: [citation_only_entries, invalid_attachment_entries]
+
+# Key migration detection
+# Auto-detects re-created Zotero entries whose citation_key changed.
+# Treats as source repair, NOT orphan + new source.
+key_migration_detection:
+  enabled: true
+  strong_signals:
+    - doi_exact_match            # single trigger sufficient
+  medium_signals:
+    - normalized_title_similarity    # threshold: 0.8
+    - normalized_url_match
+    - title_author_year_similarity
+    - attachment_filename_similarity
+  weak_signals:
+    - zotero_storage_key_similarity
+  trigger_rule: "doi_exact_match OR at_least_two_non_weak_signals"
+  title_similarity_threshold: 0.8
+  default_recommendation: "source repair / key migration"
+  default_safe_action:
+    - update_citation_key
+    - update_id
+  never_by_default:
+    - create_new_source_markdown
+    - modify_markdown_body
+    - rename_file
+    - move_file
+    - call_mineru
+    - reparse_pdf
+
+# Collection policy gate
+# Uses Better BibLaTeX multi-bib export to determine sync eligibility.
+# Currently dry-run observability only — does NOT change classification.
+collection_policy:
+  enabled: true                   # Must be explicitly enabled
+  dry_run_only: false             # Report only; never changes classification
+  affect_ingest_eligibility: true  # Phase 1B.2c: policy affects ingest eligibility preview
+  source: "multi_bib"             # "multi_bib" | "field_based" | "auto"
+
+  multi_bib:
+    export_dir: "D:\\BaiduSyncdisk\\zotero\\zotero_export"
+    main_bib: "library.bib"
+    collection_glob: "library-*.bib"
+    filename_prefix: "library-"
+    filename_separator: "-"
+    path_separator: " / "
+    include_empty_collections: false
+
+  precedence:
+    - exclude
+    - include
+    - citation_only
+    - default
+
+  # Collection path patterns (glob: '岩石力学/**' matches subcollections)
+  include_if_any:
+    - "**"               # all-include strategy (2026-05-13)
+  exclude_if_any: []
+  citation_only_if_any: []
+
+  default_for_unclassified: "include"   # per all-include decision 2026-05-13

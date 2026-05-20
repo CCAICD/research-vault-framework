@@ -1,0 +1,9 @@
+loading_modes:
+  - monotonic
+  - cyclic
+  - step_loading
+  - unloading
+  - dynamic
+  - creep
+  - unknown
+

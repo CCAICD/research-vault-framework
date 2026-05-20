@@ -1,0 +1,40 @@
+schema: paper_note
+version: 0.1.0
+description: Schema for one-note-per-source paper notes in 02_Paper_Notes.
+
+required:
+  - source_id
+  - citation_key
+  - title
+  - note_status
+
+fields:
+  source_id: {type: string}
+  citation_key: {type: string}
+  source_link: {type: wikilink}
+  title: {type: string}
+  year: {type: integer_or_string}
+  source_type: {type: string, taxonomy: source_types}
+  topics: {type: array, taxonomy: topics}
+  materials: {type: array, taxonomy: materials}
+  methods: {type: array, taxonomy: methodologies}
+  research_method: {type: string}
+  analyzed_parameters: {type: array}
+  note_status: {type: string, taxonomy: review_status}
+  extraction_confidence: {type: string, taxonomy: confidence_levels}
+  created: {type: string}
+  modified: {type: string}
+
+body_sections:
+  - one_sentence_summary
+  - research_question
+  - object_and_materials
+  - methods_and_experiment_design
+  - key_findings
+  - reusable_data
+  - extractable_claims
+  - concepts_and_methods
+  - value_for_my_research
+  - limitations
+  - needs_check
+

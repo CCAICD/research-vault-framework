@@ -1,0 +1,7 @@
+confidence_levels:
+  - high
+  - medium
+  - low
+  - needs_check
+  - unknown
+

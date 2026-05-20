@@ -1,0 +1,10 @@
+evidence_types:
+  - experimental_result
+  - numerical_simulation
+  - theoretical_argument
+  - field_observation
+  - review_summary
+  - method_description
+  - dataset
+  - expert_opinion
+

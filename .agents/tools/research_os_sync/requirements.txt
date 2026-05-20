@@ -1,0 +1,7 @@
+# research_os_sync dependencies
+# Install: pip install -r .agents/tools/research_os_sync/requirements.txt
+
+ruamel.yaml>=0.17      # YAML round-trip parsing (AST-level precision)
+bibtexparser>=1.4       # Mature BibTeX parser (handles nested braces, LaTeX escapes)
+requests>=2.28          # HTTP client (MinerU API)
+PyPDF2>=3.0             # Optional: PDF page count check for MinerU limits

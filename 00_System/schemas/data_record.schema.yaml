@@ -1,0 +1,38 @@
+schema: data_record
+version: 0.1.0
+description: Schema for structured experimental data records in 05_Data_Records.
+
+required:
+  - record_id
+  - citation_key
+  - source_link
+  - data_record_type
+  - review_status
+
+fields:
+  record_id: {type: string}
+  citation_key: {type: string}
+  source_id: {type: string}
+  source_link: {type: wikilink}
+  source_location: {type: string_or_null}
+  data_record_type: {type: string, taxonomy: data_record_types}
+  material: {type: string_or_null, taxonomy: materials}
+  specimen_geometry: {type: string_or_null}
+  test_type: {type: string_or_null, taxonomy: test_types}
+  loading_mode: {type: string_or_null, taxonomy: loading_modes}
+  loading_rate: {type: string_or_null}
+  confining_pressure: {type: string_or_null}
+  ucs: {type: string_or_null}
+  peak_strain: {type: string_or_null}
+  elastic_modulus: {type: string_or_null}
+  signal_type: {type: string_or_null, taxonomy: signal_types}
+  signal_feature: {type: string_or_null}
+  damage_stage: {type: string_or_null, taxonomy: damage_stages}
+  failure_mode: {type: string_or_null}
+  extraction_method: {type: enum, values: [reported_value, estimated_from_figure, calculated, needs_check, unknown]}
+  confidence: {type: string, taxonomy: confidence_levels}
+  review_status: {type: string, taxonomy: review_status}
+  notes: {type: string_or_null}
+  created: {type: string}
+  modified: {type: string}
+

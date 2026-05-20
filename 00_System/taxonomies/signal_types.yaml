@@ -1,0 +1,13 @@
+signal_types:
+  - acoustic_emission
+  - electromagnetic_radiation
+  - electric_potential
+  - pressure_stimulated_current
+  - resistivity
+  - infrared_radiation
+  - microseismic
+  - stress
+  - strain
+  - displacement
+  - image_dic
+

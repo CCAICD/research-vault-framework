@@ -1,0 +1,56 @@
+agent_workspace:
+  canonical_root: .agents
+  system_root: 00_System
+  source_layer: 01_Sources
+
+entrypoints:
+  generic: .agents/agent_entry.md
+  codex: AGENTS.md
+  claude: CLAUDE.md
+
+must_read:
+  - AGENTS.md
+  - .agents/README.md
+  - .agents/agent_entry.md
+  - 00_System/README.md
+  - 00_System/rules/global_rules.md
+  - 00_System/rules/source_layer_rules.md
+  - 00_System/rules/write_permission_rules.md
+  - 00_System/rules/uncertainty_rules.md
+
+canonical_locations:
+  skills: .agents/skills
+  tools: .agents/tools
+  prompts: .agents/prompts
+  workflows: .agents/workflows
+  memory: .agents/memory
+  state: .agents/state
+  adapters: .agents/adapters
+
+active_skills:
+  research_os_sync:
+    skill: .agents/skills/research_os_sync/SKILL.md
+    tool: .agents/tools/research_os_sync
+    trigger:
+      - 更新一下文库
+      - 同步一下文献库
+      - 更新知识库source
+      - 检查Zotero更新
+      - 根据bib更新文献库
+      - sync sources
+  paper_note_extraction:
+    skill: .agents/skills/paper_note_extraction/SKILL.md
+    prompt: .agents/prompts/extract_paper_note.md
+    workflow: .agents/workflows/first_three_paper_notes.md
+    inputs:
+      - 01_Sources
+      - 00_System/schemas/paper_note.schema.yaml
+      - 00_System/templates/paper_note_template.md
+    outputs:
+      - 02_Paper_Notes
+
+write_policy:
+  sources_body: read_only
+  source_yaml_sync: research_os_sync_only
+  system_rules: explicit_user_request_only
+  manuscripts: explicit_user_request_only

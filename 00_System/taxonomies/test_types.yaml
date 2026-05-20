@@ -1,0 +1,12 @@
+test_types:
+  - uniaxial_compression
+  - triaxial_compression
+  - brazilian_splitting
+  - direct_shear
+  - three_point_bending
+  - cyclic_loading
+  - creep
+  - dynamic_impact
+  - true_triaxial
+  - field_monitoring
+

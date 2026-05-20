@@ -1,0 +1,59 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Obsidian local workspace / UI state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/appearance.json
+.obsidian/community-plugins.json
+.obsidian/plugins/claudian/data.json
+
+# Obsidian plugins and themes (installed per-machine)
+.obsidian/plugins/obsidian-hider/
+.obsidian/plugins/obsidian-minimal-settings/
+.obsidian/themes/Minimal/
+
+# Agent adapter directories (per-machine configs)
+.claude/
+.claudian/
+.codex/
+.deepseek/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime state (generated per-vault)
+.agents/tools/research_os_sync/state/
+.agents/tools/research_os_sync/quarantine/
+.agents/tools/research_os_sync/reports/
+.agents/tools/research_os_sync/cache/
+.agents/tools/research_os_sync/mineru_results/
+.agents/tools/research_os_sync/downloads/
+.agents/tools/research_os_sync/tmp_test_vault/
+
+# Content layer placeholders only — ignore actual content
+# (users un-ignore these when they populate their vault)
+01_Sources/*
+!01_Sources/README.md
+02_Paper_Notes/*
+!02_Paper_Notes/README.md
+03_Evidence_Claims/*
+!03_Evidence_Claims/README.md
+04_Concepts_Methods/*
+!04_Concepts_Methods/README.md
+05_Data_Records/*
+!05_Data_Records/README.md
+06_Topic_Reviews/*
+!06_Topic_Reviews/README.md
+07_Research_Questions_Ideas/*
+!07_Research_Questions_Ideas/README.md
+08_Manuscripts/*
+!08_Manuscripts/README.md
+90_Indexes_Dashboards/*
+!90_Indexes_Dashboards/README.md
+99_Archive/*
+!99_Archive/README.md

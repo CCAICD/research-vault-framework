@@ -1,0 +1,70 @@
+schema: source
+version: 0.1.0
+description: YAML frontmatter schema for notes in 01_Sources.
+
+required:
+  - id
+  - citation_key
+  - title
+  - authors
+  - year
+  - source_type
+
+sync_owned_fields:
+  - title
+  - authors
+  - year
+  - date
+  - language
+  - source_type
+  - keywords
+  - venue
+  - publisher
+  - institution
+  - degree
+  - doi
+  - url
+  - abstract
+  - bibliography
+
+human_maintained_fields:
+  - topics
+  - paper_type
+  - discipline
+  - methodology
+  - importance
+  - reading_status
+  - relevance
+  - sync_lock
+
+fields:
+  id: {type: string}
+  citation_key: {type: string}
+  title: {type: string}
+  authors: {type: array_or_string}
+  year: {type: integer_or_string}
+  date: {type: string_or_null}
+  language: {type: string_or_null}
+  source_type: {type: string, taxonomy: source_types}
+  paper_type: {type: string_or_null, taxonomy: paper_types}
+  topics: {type: array, taxonomy: topics}
+  keywords: {type: array_or_string}
+  discipline: {type: array_or_string}
+  methodology: {type: array_or_string}
+  venue: {type: string_or_null}
+  publisher: {type: string_or_null}
+  institution: {type: string_or_null}
+  degree: {type: string_or_null}
+  doi: {type: string_or_null}
+  url: {type: string_or_null}
+  zotero_key: {type: string_or_null}
+  source_file: {type: string_or_null}
+  abstract: {type: string_or_null}
+  importance: {type: string_or_null}
+  reading_status: {type: string_or_null, taxonomy: review_status}
+  relevance: {type: string_or_null}
+  bibliography: {type: string_or_null}
+  created: {type: string_or_null}
+  modified: {type: string_or_null}
+  sync_lock: {type: boolean, default: false}
+

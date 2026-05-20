@@ -1,0 +1,11 @@
+data_record_types:
+  - mechanical_property
+  - acoustic_emission
+  - electromagnetic_radiation
+  - electric_potential
+  - resistivity
+  - infrared_radiation
+  - microseismic
+  - coupled_signal
+  - experimental_condition
+

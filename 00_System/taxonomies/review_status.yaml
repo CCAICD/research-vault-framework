@@ -1,0 +1,8 @@
+review_status:
+  - draft
+  - ai_generated
+  - human_reviewed
+  - needs_check
+  - verified
+  - rejected
+

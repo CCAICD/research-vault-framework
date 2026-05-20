@@ -1,0 +1,91 @@
+vault:
+  name: research
+  type: obsidian_research_knowledge_base
+  system_status: draft_evolving
+  primary_language: zh-CN
+  domain:
+    - rock_mechanics
+    - coal_rock_failure
+    - acoustic_emission
+    - electromagnetic_radiation
+    - rockburst
+
+canonical_layers:
+  system: 00_System
+  sources: 01_Sources
+  paper_notes: 02_Paper_Notes
+  evidence_claims: 03_Evidence_Claims
+  concepts_methods: 04_Concepts_Methods
+  data_records: 05_Data_Records
+  topic_reviews: 06_Topic_Reviews
+  research_ideas: 07_Research_Questions_Ideas
+  manuscripts: 08_Manuscripts
+  indexes_dashboards: 90_Indexes_Dashboards
+  archive: 99_Archive
+  agent_workspace: .agents
+
+source_sync:
+  skill: research_os_sync
+  skill_path: .agents/skills/research_os_sync/SKILL.md
+  tool_path: .agents/tools/research_os_sync
+  latest_report: .agents/tools/research_os_sync/reports/source_sync_report_latest.md
+
+permissions:
+  sources_body: read_only
+  sources_sync_yaml: sync_tool_only
+  human_fields: never_auto_overwrite
+  system_rules: explicit_user_request_required
+  manuscripts: explicit_user_request_only
+
+system_iteration:
+  phase: early_pilot
+  change_log: 00_System/CHANGELOG.md
+  policy:
+    - schemas_taxonomies_templates_and_rules_may_evolve_during_pilot
+    - agents_may_modify_00_System_only_when_user_explicitly_requests_it
+    - meaningful_system_changes_should_be_logged
+    - promote_rules_to_stable_after_pilot_validation
+vault:
+  name: research-vault
+  type: obsidian_research_knowledge_base
+  system_status: draft_evolving
+  primary_language: en
+  # Replace with your own research domain(s)
+  # domain:
+  #   - your_domain
+
+canonical_layers:
+  system: 00_System
+  sources: 01_Sources
+  paper_notes: 02_Paper_Notes
+  evidence_claims: 03_Evidence_Claims
+  concepts_methods: 04_Concepts_Methods
+  data_records: 05_Data_Records
+  topic_reviews: 06_Topic_Reviews
+  research_ideas: 07_Research_Questions_Ideas
+  manuscripts: 08_Manuscripts
+  indexes_dashboards: 90_Indexes_Dashboards
+  archive: 99_Archive
+  agent_workspace: .agents
+
+source_sync:
+  skill: research_os_sync
+  skill_path: .agents/skills/research_os_sync/SKILL.md
+  tool_path: .agents/tools/research_os_sync
+  latest_report: .agents/tools/research_os_sync/reports/source_sync_report_latest.md
+
+permissions:
+  sources_body: read_only
+  sources_sync_yaml: sync_tool_only
+  human_fields: never_auto_overwrite
+  system_rules: explicit_user_request_required
+  manuscripts: explicit_user_request_only
+
+system_iteration:
+  phase: early_pilot
+  change_log: 00_System/CHANGELOG.md
+  policy:
+    - schemas_taxonomies_templates_and_rules_may_evolve_during_pilot
+    - agents_may_modify_00_System_only_when_user_explicitly_requests_it
+    - meaningful_system_changes_should_be_logged
+    - promote_rules_to_stable_after_pilot_validation

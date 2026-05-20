@@ -1,0 +1,10 @@
+damage_stages:
+  - compaction
+  - elastic
+  - stable_crack_growth
+  - unstable_crack_growth
+  - peak
+  - post_peak
+  - residual
+  - unknown
+

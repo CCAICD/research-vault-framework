@@ -1,0 +1,12 @@
+source_types:
+  - journal_article
+  - conference_paper
+  - thesis
+  - book
+  - book_chapter
+  - standard
+  - newspaper_article
+  - online
+  - report
+  - other
+

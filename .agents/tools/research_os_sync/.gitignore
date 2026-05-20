@@ -1,0 +1,13 @@
+# Ignore state files that change during sync apply
+# These are runtime snapshots, not source code
+state/ingest_queue.json
+state/zotero_snapshot.json
+state/sync_history.jsonl
+state/file_registry.json
+state/skipped_no_pdf.json
+state/collection_index_cache.json
+state/mineru_checkpoints/
+secrets/
+__pycache__/
+*/__pycache__/
+*.pyc

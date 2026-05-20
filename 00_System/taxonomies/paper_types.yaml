@@ -1,0 +1,11 @@
+paper_types:
+  - experimental
+  - numerical
+  - theoretical
+  - review
+  - method
+  - field_study
+  - dataset
+  - standard
+  - unknown
+

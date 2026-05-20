@@ -1,0 +1,34 @@
+schema: claim
+version: 0.1.0
+description: Schema for atomic evidence claims in 03_Evidence_Claims.
+
+required:
+  - claim_id
+  - claim
+  - citation_key
+  - source_link
+  - evidence_type
+  - confidence
+
+fields:
+  claim_id: {type: string}
+  claim: {type: string}
+  citation_key: {type: string}
+  source_id: {type: string}
+  source_link: {type: wikilink}
+  source_location: {type: string_or_null}
+  topics: {type: array, taxonomy: topics}
+  evidence_type: {type: string, taxonomy: evidence_types}
+  confidence: {type: string, taxonomy: confidence_levels}
+  polarity: {type: enum, values: [supports, contradicts, mixed, unclear]}
+  related_concepts: {type: array}
+  related_data_records: {type: array}
+  review_status: {type: string, taxonomy: review_status}
+  created: {type: string}
+  modified: {type: string}
+
+rules:
+  - One claim file should contain one atomic claim.
+  - Do not combine multiple experimental conclusions into one claim unless they are inseparable.
+  - Use source_location when page, section, table, or figure is known.
+
